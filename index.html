@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpsDesk — IT Asset & Helpdesk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">Ops<span>Desk</span></div>
+  <nav>
+    <button class="nav active" data-view="dashboard">Dashboard</button>
+    <button class="nav" data-view="tickets">Tiket</button>
+    <button class="nav" data-view="assets">Aset TI</button>
+    <button class="nav" data-view="sla">Kebijakan SLA</button>
+  </nav>
+  <div class="side-foot">
+    <button id="exportBtn" class="ghost">Ekspor CSV</button>
+    <button id="resetBtn" class="ghost">Reset demo</button>
+  </div>
+</aside>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <header><h1>Dashboard Operasional TI</h1><p class="muted" id="today"></p></header>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Tiket terbuka per prioritas</h3><div id="chartPriority"></div></div>
+      <div class="card"><h3>Aset per status</h3><div id="chartAssets"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Mendekati / melewati SLA</h3><div id="slaList"></div></div>
+      <div class="card"><h3>Garansi habis ≤ 90 hari</h3><div id="warrantyList"></div></div>
+    </div>
+  </section>
+
+  <!-- TICKETS -->
+  <section id="view-tickets" class="view">
+    <header class="row"><h1>Tiket Helpdesk</h1><button class="primary" data-open="ticketDlg">+ Tiket baru</button></header>
+    <div class="filters">
+      <input id="tSearch" placeholder="Cari judul / pelapor…">
+      <select id="tStatus"><option value="">Semua status</option><option>Open</option><option>In Progress</option><option>Resolved</option></select>
+      <select id="tPrio"><option value="">Semua prioritas</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+    </div>
+    <div class="card"><table id="ticketTable"></table></div>
+  </section>
+
+  <!-- ASSETS -->
+  <section id="view-assets" class="view">
+    <header class="row"><h1>Inventaris Aset TI</h1><button class="primary" data-open="assetDlg">+ Aset baru</button></header>
+    <div class="filters">
+      <input id="aSearch" placeholder="Cari tag / model / pengguna…">
+      <select id="aType"><option value="">Semua tipe</option><option>Laptop</option><option>Desktop</option><option>Server</option><option>Network</option><option>Printer</option><option>License</option></select>
+    </div>
+    <div class="card"><table id="assetTable"></table></div>
+  </section>
+
+  <!-- SLA -->
+  <section id="view-sla" class="view">
+    <header><h1>Kebijakan SLA</h1><p class="muted">Matriks prioritas mengikuti praktik ITIL 4 Incident Management: Prioritas = Dampak × Urgensi.</p></header>
+    <div class="card"><table id="slaTable"></table></div>
+  </section>
+</main>
+
+<dialog id="ticketDlg">
+  <form method="dialog" id="ticketForm">
+    <h2>Tiket baru</h2>
+    <label>Judul<input name="title" required></label>
+    <label>Pelapor<input name="requester" required></label>
+    <div class="row2">
+      <label>Kategori<select name="category"><option>Hardware</option><option>Software</option><option>Network</option><option>Akses/Akun</option><option>Keamanan</option></select></label>
+      <label>Prioritas<select name="priority"><option>P1</option><option>P2</option><option selected>P3</option><option>P4</option></select></label>
+    </div>
+    <label>Aset terkait<select name="assetId" id="assetPick"></select></label>
+    <label>Teknisi<select name="assignee"><option>Rizky</option><option>Dewi</option><option>Bagas</option><option>Belum ditugaskan</option></select></label>
+    <menu><button value="cancel" formnovalidate class="ghost">Batal</button><button value="ok" class="primary">Simpan</button></menu>
+  </form>
+</dialog>
+
+<dialog id="assetDlg">
+  <form method="dialog" id="assetForm">
+    <h2>Aset baru</h2>
+    <div class="row2">
+      <label>Tag aset<input name="tag" required placeholder="ABC-LT-0123"></label>
+      <label>Tipe<select name="type"><option>Laptop</option><option>Desktop</option><option>Server</option><option>Network</option><option>Printer</option><option>License</option></select></label>
+    </div>
+    <label>Model<input name="model" required></label>
+    <div class="row2">
+      <label>Pengguna<input name="owner"></label>
+      <label>Status<select name="status"><option>In Use</option><option>In Stock</option><option>Repair</option><option>Retired</option></select></label>
+    </div>
+    <div class="row2">
+      <label>Tanggal beli<input type="date" name="purchased" required></label>
+      <label>Garansi s/d<input type="date" name="warranty" required></label>
+    </div>
+    <label>Harga (Rp)<input type="number" name="cost" min="0" required></label>
+    <menu><button value="cancel" formnovalidate class="ghost">Batal</button><button value="ok" class="primary">Simpan</button></menu>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
